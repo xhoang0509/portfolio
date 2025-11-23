@@ -1,0 +1,85 @@
+# Production values for xhoang.io.vn portfolio (Using Kubernetes Ingress)
+replicaCount: 2
+type: app
+statefulset: false
+nameOverride: "portfolio"
+
+image:
+  repository: xhoang0509/portfolio
+  pullPolicy: Always
+  tag: "1.0.2"
+  containerPort: 3000
+
+terminationGracePeriodSeconds: 60
+
+extraEnvs: []
+envFrom: []
+
+podAnnotations: {}
+
+# Health checks
+livenessProbe:
+  httpGet:
+    path: /
+    port: 3000
+  initialDelaySeconds: 30
+  failureThreshold: 3
+  periodSeconds: 10
+  timeoutSeconds: 5
+
+readinessProbe:
+  httpGet:
+    path: /
+    port: 3000
+  initialDelaySeconds: 10
+  failureThreshold: 3
+  periodSeconds: 10
+  timeoutSeconds: 5
+
+imagePullSecrets: []
+
+resources:
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+  requests: 
+    cpu: "200m"
+    memory: "256Mi"
+
+serviceAccount:
+  create: false
+  annotations: {}
+  name: ""
+
+# Service configuration
+service:
+  disableClusterIP: false
+  type: ClusterIP
+  name: http
+  port: 80
+  annotations: {}
+  timeout: 200s
+
+# Ingress configuration - Option 2: Using Kubernetes Ingress
+ingress:
+  enabled: true
+  kind: ingress  # Sử dụng Kubernetes Ingress thông thường
+  hosts: xhoang.io.vn
+  uri_prefix: "/"
+
+headers:
+  request: {}
+  response: {}
+
+destinationRule:
+  enabled: false
+
+# Auto scaling
+autoscaling:
+  enabled: true
+  kind: hpa
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+

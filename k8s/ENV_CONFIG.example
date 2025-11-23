@@ -1,0 +1,47 @@
+# Kubernetes Deployment Configuration Example
+# Copy and customize these values for your deployment
+
+# Kubernetes Configuration
+NAMESPACE=portfolio
+RELEASE_NAME=portfolio
+KUBE_CONTEXT=your-cluster-context
+
+# Application Configuration
+DOMAIN=xhoang.io.vn
+IMAGE_REPOSITORY=xhoang0509/portfolio
+IMAGE_TAG=1.0.2
+CONTAINER_PORT=3000
+
+# Deployment Type: gateway or ingress
+DEPLOYMENT_TYPE=ingress
+
+# Scaling Configuration
+MIN_REPLICAS=2
+MAX_REPLICAS=5
+TARGET_CPU_PERCENT=80
+TARGET_MEMORY_PERCENT=80
+
+# Resource Limits
+CPU_LIMIT=500m
+MEMORY_LIMIT=512Mi
+CPU_REQUEST=200m
+MEMORY_REQUEST=256Mi
+
+# SSL/TLS Configuration
+TLS_SECRET_NAME=xhoang-io-vn-tls
+TLS_CERT_PATH=/path/to/tls.crt
+TLS_KEY_PATH=/path/to/tls.key
+
+# Istio Configuration (if using gateway)
+ISTIO_GATEWAY_NAME=istio-system/portfolio-gateway
+ISTIO_GATEWAY=ingressgateway
+
+# Ingress Configuration (if using ingress)
+INGRESS_CLASS=nginx
+CERT_MANAGER_ISSUER=letsencrypt-prod
+
+# Monitoring & Logging (Optional)
+ENABLE_PROMETHEUS=false
+ENABLE_GRAFANA=false
+LOG_LEVEL=info
+
